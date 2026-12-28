@@ -71,7 +71,7 @@ priority_rate = (
 )
 
 col1, col2, col3, col4 = st.columns(4)
-col1.metric("Orders", f"{orders:,}")
+col1.metric("Orders", f"{orders/1000:.0f}K")
 col2.metric("SLA breaches", f"{breaches:,}")
 col3.metric("Breach rate", f"{breach_rate:.1f}%")
 col4.metric("Priority breach rate", f"{priority_rate:.1f}%")
