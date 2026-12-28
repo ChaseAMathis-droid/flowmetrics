@@ -47,3 +47,16 @@ app.py             Streamlit dashboard
 tests/             pytest: ingest, metrics, anomalies, v2 forecast
 docs/              architecture, metric specs, v2 notes
 ```
+
+## Entrypoints
+
+| Entrypoint | Role | Covered by |
+|---|---|---|
+| `app.py` | Streamlit dashboard over processed CSVs | ruff in CI |
+| `src/generate_data.py` | Seeded synthetic data generator | CI pipeline run |
+| `src/run_analysis.py` | DuckDB SQL runner → processed CSVs | CI pipeline run |
+| `src/staffing_forecast.py` | 7-day staffing forecast + Power BI extracts | `tests/test_v2.py` |
+| `src/flowmetrics/cli.py` | Validation/KPI CLI (`--sample`, `--input`) | `tests/test_ingest.py`, `test_metrics.py`, `test_anomalies.py` + CI smoke test |
+
+The top-level scripts are the v1/v2 pipeline stages; `src/flowmetrics/` is
+the tested library layer. New logic goes in the package, scripts stay thin.

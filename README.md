@@ -6,7 +6,8 @@ SQL + Python analysis of SLA breaches across a 12-site fulfillment network,
 with a staffing forecast that turns the diagnosis into next-shift headcount
 recommendations. Built for Data Analyst / Operations Analyst / Capacity
 Planning work: every KPI is defined in [docs/metric_specs.md](docs/metric_specs.md),
-every number reproduces from a seeded generator, and malformed data is
+every number reproduces from a seeded generator (synthetic data,
+labeled as such — no employer data), and malformed data is
 quarantined with reasons instead of silently dropped.
 
 **Tools:** SQL (DuckDB) · Python (pandas, NumPy) · Streamlit · Jupyter ·
@@ -69,10 +70,14 @@ promise) miss 14% of the time**, and they account for 93% of all breaches.
 
 ![Priority breach rate by hour](reports/figures/02_breach_by_hour.png)
 
-| | |
-|---|---|
-| ![Breach rate by site](reports/figures/01_breach_by_site.png) | ![Stage bottleneck](reports/figures/03_stage_bottleneck.png) |
-| ![Staffing vs breach](reports/figures/04_staffing_vs_breach.png) | ![Tampa incident](reports/figures/05_tampa_incident.png) |
+<p>
+  <img src="reports/figures/01_breach_by_site.png" alt="Breach rate by site" width="49%">
+  <img src="reports/figures/03_stage_bottleneck.png" alt="Stage bottleneck" width="49%">
+</p>
+<p>
+  <img src="reports/figures/04_staffing_vs_breach.png" alt="Staffing vs breach" width="49%">
+  <img src="reports/figures/05_tampa_incident.png" alt="Tampa incident" width="49%">
+</p>
 
 ## KPIs & trade-offs
 
@@ -150,7 +155,3 @@ flowmetrics/
 └── tests/                  # pytest + CI (ruff, pipeline, tests, CLI smoke)
 ```
 
-## v2
-
-Dashboard, staffing forecast, Power BI extracts, tests, and CI — see
-[docs/V2.md](docs/V2.md).

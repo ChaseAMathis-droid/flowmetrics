@@ -9,6 +9,10 @@ description = "Fulfillment SLA analytics and capacity planning"
 requires-python = ">=3.11"
 dependencies = ["pandas>=2.2", "numpy>=1.26", "duckdb>=1.1"]
 
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.37", "plotly>=5.22"]
+dev = ["pytest>=8.0", "ruff>=0.6", "matplotlib>=3.8", "jupyter", "nbformat"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
