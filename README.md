@@ -108,3 +108,7 @@ flowmetrics/
 ├── sql/                # cleaning layer + one file per business question
 └── src/                # data generator, SQL runner, notebook builder
 ```
+
+## v2
+
+Dashboard, staffing forecast, Power BI extracts, tests, and CI — see [docs/V2.md](docs/V2.md).

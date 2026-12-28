@@ -4,3 +4,6 @@ numpy>=1.26
 matplotlib>=3.8
 jupyter
 nbformat
+streamlit>=1.37
+plotly>=5.22
+pytest>=8.0

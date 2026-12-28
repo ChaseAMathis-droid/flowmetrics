@@ -5,7 +5,7 @@ order_hour,service_tier,orders,breach_rate_pct,median_queue_min,median_cycle_hou
 3,Priority,428,0.0,15.2,2.41
 4,Priority,392,0.0,13.9,1.56
 5,Priority,554,0.0,13.9,2.37
-6,Priority,1194,0.0,13.5,1.55
+6,Priority,1194,0.0,13.4,1.55
 7,Priority,2188,0.14,14.8,2.41
 8,Priority,2995,0.13,20.4,1.76
 9,Priority,3587,0.42,29.4,2.58
@@ -22,12 +22,12 @@ order_hour,service_tier,orders,breach_rate_pct,median_queue_min,median_cycle_hou
 20,Priority,6183,43.3,193.8,7.76
 21,Priority,5049,35.79,150.3,6.58
 22,Priority,3357,3.13,78.4,3.84
-23,Priority,1859,0.27,22.2,2.54
+23,Priority,1859,0.27,22.1,2.54
 0,Standard,1530,0.0,25.6,1.68
 1,Standard,985,0.0,25.0,2.46
 2,Standard,782,0.0,25.6,1.7
 3,Standard,622,0.0,25.0,2.45
-4,Standard,665,0.0,25.2,1.68
+4,Standard,665,0.0,25.1,1.68
 5,Standard,1009,0.0,24.9,2.46
 6,Standard,2059,0.0,24.7,1.66
 7,Standard,3633,0.0,26.7,2.47
@@ -44,6 +44,6 @@ order_hour,service_tier,orders,breach_rate_pct,median_queue_min,median_cycle_hou
 18,Standard,9406,1.49,313.0,9.61
 19,Standard,10371,3.5,360.1,10.71
 20,Standard,10290,2.17,352.3,11.14
-21,Standard,8392,0.94,273.2,8.61
+21,Standard,8392,0.94,273.1,8.61
 22,Standard,5581,0.0,147.5,5.48
 23,Standard,3036,0.0,40.6,2.66
