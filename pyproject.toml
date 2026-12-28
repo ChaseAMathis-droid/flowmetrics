@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowmetrics"
+version = "3.0.0"
+description = "Fulfillment SLA analytics and capacity planning"
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.2", "numpy>=1.26", "duckdb>=1.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,8 @@
+site_id,date,shift,planned_headcount,actual_headcount
+FC01,2026-03-01,Day,30,29
+FC01,2026-03-01,Night,18,17
+FC07,2026-03-01,Night,16,14
+FC03,2026-03-02,Day,28,28
+FC03,2026-03-02,Night,17,16
+FC10,2026-03-02,Day,29,27
+FC10,2026-03-02,Night,18,18

@@ -14,7 +14,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
+          pip install ruff
+      - name: Lint
+        run: ruff check src/flowmetrics tests app.py
       - name: Run analysis pipeline
         run: |
           python src/generate_data.py
@@ -22,3 +26,5 @@ jobs:
           python src/staffing_forecast.py
       - name: Run tests
         run: pytest -q
+      - name: Sample CLI smoke test
+        run: PYTHONPATH=src python -m flowmetrics.cli --sample
