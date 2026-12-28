@@ -62,7 +62,7 @@ def build_staffing(rng: np.random.Generator) -> pd.DataFrame:
     for _, site in SITES.iterrows():
         for d in range(DAYS):
             date = START + pd.Timedelta(days=d)
-            weekend = date.dayofweek >= 5
+            weekend = date.weekday() >= 5
             for shift in ("Day", "Night"):
                 # Plan to the expected volume share of each shift.
                 shift_share = HOURLY_SHAPE[list(DAY_SHIFT_HOURS)].sum()
@@ -95,7 +95,7 @@ def build_orders(rng: np.random.Generator, staffing: pd.DataFrame) -> pd.DataFra
     for _, site in SITES.iterrows():
         for d in range(DAYS):
             date = START + pd.Timedelta(days=d)
-            dow_factor = {0: 1.05, 1: 1.0, 2: 1.0, 3: 1.02, 4: 1.08, 5: 0.92, 6: 0.85}[date.dayofweek]
+            dow_factor = {0: 1.05, 1: 1.0, 2: 1.0, 3: 1.02, 4: 1.08, 5: 0.92, 6: 0.85}[date.weekday()]
             n = rng.poisson(site.daily_orders * dow_factor / 10)  # 1-in-10 sample keeps the file small
             hours = rng.choice(24, size=n, p=HOURLY_SHAPE)
             minutes = rng.uniform(0, 60, size=n)

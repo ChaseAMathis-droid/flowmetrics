@@ -66,7 +66,7 @@ def historical_productivity(daily: pd.DataFrame, staffing: pd.DataFrame) -> pd.D
 def forecast_volume(daily: pd.DataFrame, days: int = FORECAST_DAYS) -> pd.DataFrame:
     """Forecast each site/shift's next `days` using same-weekday trailing means."""
     daily = daily.copy()
-    daily["weekday"] = daily["order_date"].dt.weekday
+    daily["weekday"] = daily["order_date"].map(lambda d: d.weekday())
     last_date = daily["order_date"].max()
     future_dates = pd.date_range(last_date + pd.Timedelta(days=1), periods=days, freq="D")
 
@@ -145,7 +145,7 @@ def build_powerbi_extracts(extract: pd.DataFrame, sites: pd.DataFrame) -> dict:
             "month": dates["date"].dt.month,
             "day": dates["date"].dt.day,
             "day_of_week": dates["date"].dt.day_name(),
-            "is_weekend": dates["date"].dt.weekday >= 5,
+            "is_weekend": dates["date"].map(lambda d: d.weekday()) >= 5,
         }
     )
     return {
